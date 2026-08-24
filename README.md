@@ -46,7 +46,6 @@ The following are not deleted:
 
 ## Execution flow
 
-```mermaid
 flowchart LR
     T --> [systemd timer]
     C --> [/etc/default configuration]
@@ -55,7 +54,6 @@ flowchart LR
     F --> V[path, type, age and name validation]
     V --> D[delete eligible files]
     D --> J[journald audit trail]
-```
 
 The timer starts the oneshot service. The service loads the retention setting, starts the script with `--delete`, and writes the complete result to journald. Manual `--dry-run` and `--delete` executions use the same lock and matching rules.
 
