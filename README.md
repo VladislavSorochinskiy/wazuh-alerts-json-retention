@@ -46,14 +46,17 @@ The following are not deleted:
 
 ## Execution flow
 
+```mermaid
 flowchart LR
-    T --> [systemd timer]
-    C --> [/etc/default configuration]
-    S --> L[exclusive process lock]
-    L --> F[bounded file scan]
-    F --> V[path, type, age and name validation]
-    V --> D[delete eligible files]
-    D --> J[journald audit trail]
+    T["systemd timer"] --> S["oneshot systemd service"]
+    C["/etc/default/wazuh-alerts-retention"] --> S
+    S --> R["retention script --delete"]
+    M["manual --dry-run / --delete"] --> R
+    R --> L["exclusive process lock"]
+    L --> F["bounded file scan"]
+    F --> V["path, type, age and name validation"]
+    V --> D["delete eligible files"]
+    D --> J["journald audit trail"]
 
 The timer starts the oneshot service. The service loads the retention setting, starts the script with `--delete`, and writes the complete result to journald. Manual `--dry-run` and `--delete` executions use the same lock and matching rules.
 
