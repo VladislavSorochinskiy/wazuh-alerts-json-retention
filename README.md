@@ -47,14 +47,14 @@ The following are not deleted:
 ## Execution flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["systemd timer"] --> S["oneshot systemd service"]
     C["/etc/default/wazuh-alerts-retention"] --> S
     S --> R["retention script --delete"]
     M["manual --dry-run / --delete"] --> R
     R --> L["exclusive process lock"]
     L --> F["bounded file scan"]
-    F --> V["path, type, age and name validation"]
+    F --> V["validate path, type, age, and name"]
     V --> D["delete eligible files"]
     D --> J["journald audit trail"]
 ```
