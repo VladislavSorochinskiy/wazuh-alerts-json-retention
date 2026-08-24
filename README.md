@@ -48,8 +48,8 @@ The following are not deleted:
 
 ```mermaid
 flowchart LR
-    T[systemd timer] --> S[oneshot service]
-    C[/etc/default configuration] --> S
+    T --> [systemd timer]
+    C --> [/etc/default configuration]
     S --> L[exclusive process lock]
     L --> F[bounded file scan]
     F --> V[path, type, age and name validation]
